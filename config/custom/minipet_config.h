@@ -233,7 +233,6 @@ ROBOT ORIENTATION
 // #define LIDAR_PWM 15
 #define LIDAR_SERIAL 1 // uart number
 #define LIDAR_BAUDRATE 230400 // LD14P/LD19/LD06 = 230400
-// #define LIDAR_STATS // log lidar UART/UDP counters every 2s to Serial and syslog
 #define LIDAR_PORT 8889
 #define BAUDRATE 921600
 #define SDA_PIN 21 // specify I2C pins
@@ -253,7 +252,7 @@ const int16_t ADC_LUT[4096] = { /* insert adc_calibrate data here */ };
 // Pico uses analogRead(): 3.3V ref, 12 bits ADC, 10k + 1k voltage divider
 // #define BATTERY_ADJUST(v) ((v) * (3.3 / 4096 * (10 + 1) / 1))
 // ESP32 uses analogReadMilliVolts() which returns voltage in mV
-#define BATTERY_ADJUST(v) ((v) * (3.3 / 4096 * (33 + 10) / 10))
+#define BATTERY_ADJUST(v) ((v) * (33 + 10) / 10 / 1000.0)
 #endif
 // #define USE_INA219
 // #define TRIG_PIN 31 // ultrasonic sensor HC-SR04
@@ -263,15 +262,5 @@ const int16_t ADC_LUT[4096] = { /* insert adc_calibrate data here */ };
 #define BOARD_INIT {}
 // #define BOARD_INIT_LATE {}
 // #define BOARD_LOOP {}
-
-#ifdef USE_SYSLOG
-#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){ \
-    syslog(LOG_ERR, "%s RCCHECK failed %d", __FUNCTION__, temp_rc); \
-    }}
-#else
-#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){ \
-    flashLED(3); \
-    }} // do not block
-#endif
 
 #endif
