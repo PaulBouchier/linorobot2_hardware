@@ -259,14 +259,5 @@ const int16_t ADC_LUT[4096] = { /* insert adc_calibrate data here */ };
 #define SYSLOG_PORT 514
 #define DEVICE_HOSTNAME "mowberry"
 #define APP_NAME "hardware"
-#ifdef USE_SYSLOG
-#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){ \
-    syslog(LOG_ERR, "%s RCCHECK failed %d", __FUNCTION__, temp_rc); \
-    }}
-#else
-#define RCCHECK(fn) { rcl_ret_t temp_rc = fn; if((temp_rc != RCL_RET_OK)){ \
-    flashLED(3); \
-    }} // do not block
-#endif
 
 #endif
