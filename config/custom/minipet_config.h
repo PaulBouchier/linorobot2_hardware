@@ -253,6 +253,8 @@ const int16_t ADC_LUT[4096] = { /* insert adc_calibrate data here */ };
 // ESP32 uses analogReadMilliVolts() which returns voltage in mV from a 120k + 20k voltage divider
 #define BATTERY_ADJUST(v) ((v) * (120 + 20) / 20 / 1000.0)
 #endif
+#define BATTERY_MIN 6.0  // 2S LiPo: 3.0 V/cell
+#define BATTERY_MAX 8.4  // 2S LiPo: 4.2 V/cell
 // #define USE_INA219
 // #define TRIG_PIN 31 // ultrasonic sensor HC-SR04
 // #define ECHO_PIN 32
